@@ -134,5 +134,8 @@ func Lookup(spdx string) *License {
 // NameOf returns the human-readable name for an SPDX id, or "" if unknown.
 func NameOf(spdx string) string {
 	l := Lookup(spdx)
+	if l == nil {
+		return ""
+	}
 	return l.Name
 }
